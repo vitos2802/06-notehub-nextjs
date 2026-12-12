@@ -4,41 +4,17 @@ import {
   QueryClient,
   QueryClientProvider,
 } from "@tanstack/react-query";
-import type { ReactNode } from "react";
-
-let browserQueryClient: QueryClient | undefined;
-
-function getQueryClient() {
-  if (typeof window === "undefined") {
-    return new QueryClient({
-      defaultOptions: {
-        queries: {
-          staleTime: 60_000,
-        },
-      },
-    });
-  }
-
-  if (!browserQueryClient) {
-    browserQueryClient = new QueryClient({
-      defaultOptions: {
-        queries: {
-          staleTime: 60_000,
-        },
-      },
-    });
-  }
-
-  return browserQueryClient;
-}
+import { useState, type ReactNode } from "react";
 
 export default function TanStackProvider({
   children,
 }: {
   children: ReactNode;
 }) {
+  const [queryClient] = useState(() => new QueryClient());
+
   return (
-    <QueryClientProvider client={getQueryClient()}>
+    <QueryClientProvider client={queryClient}>
       {children}
     </QueryClientProvider>
   );

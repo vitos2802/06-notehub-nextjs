@@ -17,7 +17,6 @@ async function NotesData() {
   await queryClient.prefetchQuery({
     queryKey: ["notes", "", 1],
     queryFn: () => fetchNotes({ search: "", page: 1 }),
-    staleTime: 60_000,
   });
 
   return <NotesClient dehydratedState={dehydrate(queryClient)} />;

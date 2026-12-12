@@ -32,7 +32,6 @@ function NotesContent() {
     queryKey: ["notes", query, page],
     queryFn: () => fetchNotes({ search: query, page }),
     placeholderData: keepPreviousData,
-    staleTime: 60_000,
     throwOnError: true,
   });
 

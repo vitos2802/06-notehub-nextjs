@@ -26,7 +26,6 @@ async function NoteDetailsData({
   await queryClient.prefetchQuery({
     queryKey: ["note", id],
     queryFn: () => fetchNoteById(id),
-    staleTime: 60_000,
   });
 
   return (

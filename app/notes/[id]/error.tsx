@@ -1,7 +1,7 @@
 "use client";
 
 interface NoteDetailsErrorProps {
-  error: unknown;
+  error: Error;
   retry: () => void;
 }
 

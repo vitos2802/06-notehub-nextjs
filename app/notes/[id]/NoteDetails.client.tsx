@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  HydrationBoundary,
-  useQuery,
-} from "@tanstack/react-query";
+import { HydrationBoundary, useQuery } from "@tanstack/react-query";
 import { type DehydratedState } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { fetchNoteById } from "@/lib/api";
@@ -11,10 +8,14 @@ import css from "./NoteDetails.module.css";
 
 function NoteDetailsContent() {
   const { id } = useParams<{ id: string }>();
-  const { data: note, isLoading, error } = useQuery({
+  const {
+    data: note,
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ["note", id],
     queryFn: () => fetchNoteById(id),
-    staleTime: 60_000,
+    refetchOnMount: false,
   });
 
   if (isLoading) {
