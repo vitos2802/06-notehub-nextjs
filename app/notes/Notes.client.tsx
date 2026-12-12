@@ -1,13 +1,8 @@
 "use client";
 
-import {
-  HydrationBoundary,
-  keepPreviousData,
-  useQuery,
-} from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useDebouncedCallback } from "use-debounce";
-import { type DehydratedState } from "@tanstack/react-query";
 import { fetchNotes } from "@/lib/api";
 import css from "./NotesPage.module.css";
 
@@ -33,6 +28,7 @@ function NotesContent() {
     queryFn: () => fetchNotes({ search: query, page }),
     placeholderData: keepPreviousData,
     throwOnError: true,
+    refetchOnMount: false,
   });
 
   return (
@@ -77,14 +73,6 @@ function NotesContent() {
   );
 }
 
-export default function NotesClient({
-  dehydratedState,
-}: {
-  dehydratedState: DehydratedState;
-}) {
-  return (
-    <HydrationBoundary state={dehydratedState}>
-      <NotesContent />
-    </HydrationBoundary>
-  );
+export default function NotesClient() {
+  return <NotesContent />;
 }
